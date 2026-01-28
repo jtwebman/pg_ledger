@@ -1,0 +1,30 @@
+# Development image: mounts source, rebuilds in-container
+FROM postgres:18
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    postgresql-server-dev-18 \
+    clang \
+    clang-tidy \
+    clang-tools \
+    cppcheck \
+    llvm-dev \
+    curl \
+    ca-certificates \
+    perl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install pgindent (PostgreSQL's official C formatter)
+# pg_bsd_indent ships with postgresql-server-dev-18
+RUN curl -sL https://raw.githubusercontent.com/postgres/postgres/master/src/tools/pgindent/pgindent \
+    -o /usr/local/bin/pgindent && chmod +x /usr/local/bin/pgindent
+
+# Source is mounted at /src via docker-compose volume
+WORKDIR /src
+
+# Script that rebuilds, installs, and starts PG
+COPY scripts/docker-entrypoint-dev.sh /usr/local/bin/docker-entrypoint-dev.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint-dev.sh
+
+ENTRYPOINT ["docker-entrypoint-dev.sh"]
+CMD ["postgres"]

@@ -1,0 +1,25 @@
+---
+# clang-tidy configuration for pg_ledger
+#
+# Focus on bug-finding checks. Disable style checks since PostgreSQL
+# has its own conventions that clang-tidy doesn't understand.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-assignment-in-if-condition,
+  clang-analyzer-*,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  misc-redundant-expression,
+  portability-*,
+  cert-err34-c,
+  cert-flp30-c,
+  cert-mem57-cpp,
+
+# PostgreSQL headers use patterns that trigger many false positives
+HeaderFilterRegex: 'src/ledger.*\.h$'
+
+CheckOptions:
+  - key: bugprone-suspicious-string-compare.WarnOnImplicitComparison
+    value: true

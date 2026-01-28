@@ -1,0 +1,4 @@
+comment = 'Temporal/versioned table access method with undo-log MVCC — PostgreSQL License'
+default_version = '0.1'
+module_pathname = '$libdir/pg_ledger'
+relocatable = true

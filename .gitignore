@@ -1,0 +1,22 @@
+*.o
+*.so
+*.a
+*.bc
+*.dylib
+/results/
+/log/
+/tmp_check/
+/tmp_check_iso/
+/output_iso/
+/regression.diffs
+/regression.out
+
+# editor/IDE
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS
+.DS_Store
